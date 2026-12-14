@@ -37,8 +37,6 @@ mockup/
 ├── scripts/
 │   ├── ingest_kaggle.py                     # Imports Kaggle dataset.csv into indexed data/spotify.db
 │   └── run.ps1                              # Starts sidecar, runs Java entry point, and stops sidecar cleanly
-├── data/
-│   └── raw/README.md                        # Instructions for placing Kaggle dataset.csv (ignored by Git)
 └── src/
     ├── main/java/ro/upb/licenta/basic/
     │   ├── Main.java                        # CLI entry point booting FLASH-MAS and printing results
