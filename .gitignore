@@ -1,0 +1,23 @@
+# Maven build output
+target/
+
+# Python virtualenv and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local Kaggle dataset and generated SQLite database
+data/spotify.db
+data/raw/dataset.csv
+*.db
+*.csv
+
+# IDE and OS files
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
