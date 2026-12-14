@@ -1,4 +1,4 @@
-package ro.upb.licenta.basic.model;
+package music.recommender.model;
 
 /**
  * Message payload sent by <code>CoordinatorAgent</code> to <code>CatalogAgent</code> requesting candidate tracks.

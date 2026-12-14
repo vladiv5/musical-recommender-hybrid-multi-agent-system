@@ -1,7 +1,7 @@
-package ro.upb.licenta.basic.llm;
+package music.recommender.llm;
 
-import ro.upb.licenta.basic.model.LlmParseResponse;
-import ro.upb.licenta.basic.util.Utils;
+import music.recommender.model.LlmParseResponse;
+import music.recommender.util.Utils;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -13,7 +13,7 @@ import java.util.Map;
 
 /**
  * Client abstraction bridging the Java coordinator agent with the Python LLM sidecar (<code>/parse</code>) that
- * translates natural-language music queries into structured {@link ro.upb.licenta.basic.model.TrackFilter} objects.
+ * translates natural-language music queries into structured {@link music.recommender.model.TrackFilter} objects.
  */
 @FunctionalInterface
 public interface LlmClient {

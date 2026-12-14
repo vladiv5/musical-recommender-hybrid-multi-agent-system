@@ -38,7 +38,7 @@ mockup/
 │   ├── ingest_kaggle.py                     # Imports Kaggle dataset.csv into indexed data/spotify.db
 │   └── run.ps1                              # Starts sidecar, runs Java entry point, and stops sidecar cleanly
 └── src/
-    ├── main/java/ro/upb/licenta/basic/
+    ├── main/java/music/recommender/
     │   ├── Main.java                        # CLI entry point booting FLASH-MAS and printing results
     │   ├── shard/                           # FLASH-MAS agent shards (behavior modules)
     │   │   ├── CoordinatorShard.java        # Agent 1 shard: LLM call + AgentWave orchestration
@@ -56,18 +56,18 @@ mockup/
     │       ├── PolicyRequest.java
     │       ├── DecisionItem.java
     │       └── QueryResult.java
-    └── test/java/ro/upb/licenta/basic/
+    └── test/java/music/recommender/
         └── BasicFlashMasTest.java           # JUnit 5 integration tests over temporary SQLite DBs
 ```
 
 ## Classes and Methods
 
-### Entry Point (`ro.upb.licenta.basic`)
+### Entry Point (`music.recommender`)
 
 - **`Main`** — Boots the local FLASH-MAS deployment, submits one user query, and prints the final selected tracks.
   - `main(String[] args)` — Parses CLI arguments (`--prompt`, `--db`, `--llm-url`, `--show-prompt`), starts `Node` and all three agents, runs `CoordinatorShard.query`, prints the result, and stops `Node`.
 
-### Agent Shards (`ro.upb.licenta.basic.shard`)
+### Agent Shards (`music.recommender.shard`)
 
 - **`CoordinatorShard`** — Hybrid FLASH-MAS shard (`Agent 1`) coordinating natural-language parsing and multi-agent execution.
   - `CoordinatorShard(LlmClient)` — Registers the shard under the `"coordinator"` designation and stores the `LlmClient`.
@@ -82,13 +82,13 @@ mockup/
   - `PolicyShard()` — Registers the shard under the `"policy"` designation.
   - `signalAgentEvent(AgentEvent)` — Evaluates proposed candidates against explicit, excluded-artist, and max-one-track-per-artist rules, logs each verdict, and sends the `QueryResult` back to `CoordinatorAgent`.
 
-### LLM Integration (`ro.upb.licenta.basic.llm`)
+### LLM Integration (`music.recommender.llm`)
 
 - **`LlmClient`** — Functional interface decoupling Java agents from the Python LLM HTTP sidecar.
   - `parseQuery(String)` — Translates a natural-language query into an `LlmParseResponse`.
   - `http(String)` — Creates an `LlmClient` backed by `java.net.http.HttpClient` calling `POST /parse` with a 5s connect timeout and 180s request timeout.
 
-### Utilities (`ro.upb.licenta.basic.util`)
+### Utilities (`music.recommender.util`)
 
 - **`Utils`** — Provides static helpers for FLASH-MAS agent setup, configuration maps, and JSON serialization.
   - `createAndRegisterAgent(Node, LocalPylon, String, AgentShard)` — Assembles a `CompositeAgent` with `LocalPylon`/`Node` contexts, installs `SimpleLocalMessaging` plus the domain shard, and registers it on the node.
@@ -96,7 +96,7 @@ mockup/
   - `toJson(Object)` — Serializes any Java model object into a JSON string using Jackson.
   - `fromJson(String, Class<T>)` — Deserializes a JSON string into the requested target Java class.
 
-### Data Models (`ro.upb.licenta.basic.model`)
+### Data Models (`music.recommender.model`)
 
 Each model class exposes a no-argument constructor (plus a full constructor where concise) and standard JavaBean getters/setters for Jackson JSON mapping:
 
@@ -108,7 +108,7 @@ Each model class exposes a no-argument constructor (plus a full constructor wher
 - **`DecisionItem`** — Audit entry recording one candidate's title, artist, `ACCEPT`/`REJECT` verdict, and rule reason.
 - **`QueryResult`** — Final response returned to `CoordinatorAgent` containing the validated filter, selected tracks, audit decisions, candidate count, and summary.
 
-### Tests (`ro.upb.licenta.basic`)
+### Tests (`music.recommender`)
 
 - **`BasicFlashMasTest`** — End-to-end JUnit 5 suite booting all three FLASH-MAS agents over temporary SQLite catalogs and stubbed `LlmClient` responses.
   - `threeFlashMasAgentsTraceAndEnforcePolicies(Path)` — Verifies that explicit tracks, excluded artists, and duplicate artists are rejected while valid tracks are accepted.

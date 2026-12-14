@@ -1,14 +1,14 @@
-package ro.upb.licenta.basic.shard;
+package music.recommender.shard;
 
 import net.xqhs.flash.core.agent.AgentEvent;
 import net.xqhs.flash.core.agent.AgentWave;
 import net.xqhs.flash.core.shard.AgentShardDesignation;
 import net.xqhs.flash.core.shard.AgentShardGeneral;
-import ro.upb.licenta.basic.model.CatalogRequest;
-import ro.upb.licenta.basic.model.PolicyRequest;
-import ro.upb.licenta.basic.model.Track;
-import ro.upb.licenta.basic.model.TrackFilter;
-import ro.upb.licenta.basic.util.Utils;
+import music.recommender.model.CatalogRequest;
+import music.recommender.model.PolicyRequest;
+import music.recommender.model.Track;
+import music.recommender.model.TrackFilter;
+import music.recommender.util.Utils;
 
 import java.nio.file.Path;
 import java.sql.Connection;

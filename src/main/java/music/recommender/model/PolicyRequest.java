@@ -1,4 +1,4 @@
-package ro.upb.licenta.basic.model;
+package music.recommender.model;
 
 import java.util.List;
 

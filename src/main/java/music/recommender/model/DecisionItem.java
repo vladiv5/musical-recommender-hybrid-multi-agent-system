@@ -1,4 +1,4 @@
-package ro.upb.licenta.basic.model;
+package music.recommender.model;
 
 /**
  * Per-candidate audit entry produced during deterministic policy evaluation.

@@ -1,4 +1,4 @@
-package ro.upb.licenta.basic.model;
+package music.recommender.model;
 
 /**
  * Real Spotify track entity retrieved from the SQLite catalog.

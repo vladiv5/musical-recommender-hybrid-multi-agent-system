@@ -1,15 +1,15 @@
-package ro.upb.licenta.basic;
+package music.recommender;
 
 import net.xqhs.flash.core.composite.CompositeAgent;
 import net.xqhs.flash.core.node.Node;
 import net.xqhs.flash.local.LocalPylon;
-import ro.upb.licenta.basic.llm.LlmClient;
-import ro.upb.licenta.basic.model.QueryResult;
-import ro.upb.licenta.basic.model.Track;
-import ro.upb.licenta.basic.shard.CatalogShard;
-import ro.upb.licenta.basic.shard.CoordinatorShard;
-import ro.upb.licenta.basic.shard.PolicyShard;
-import ro.upb.licenta.basic.util.Utils;
+import music.recommender.llm.LlmClient;
+import music.recommender.model.QueryResult;
+import music.recommender.model.Track;
+import music.recommender.shard.CatalogShard;
+import music.recommender.shard.CoordinatorShard;
+import music.recommender.shard.PolicyShard;
+import music.recommender.util.Utils;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,7 +23,7 @@ import java.util.Locale;
  * <p>
  * The three agents collaborate through
  * {@link net.xqhs.flash.core.agent.AgentWave} messages carrying JSON models
- * from <code>ro.upb.licenta.basic.model</code>: {@link CoordinatorShard}
+ * from <code>music.recommender.model</code>: {@link CoordinatorShard}
  * (hybrid LLM parsing and orchestration), {@link CatalogShard}
  * (deterministic SQLite retrieval), and {@link PolicyShard} (deterministic rule
  * enforcement).

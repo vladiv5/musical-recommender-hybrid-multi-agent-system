@@ -1,4 +1,4 @@
-package ro.upb.licenta.basic.util;
+package music.recommender.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import net.xqhs.flash.core.composite.CompositeAgent;

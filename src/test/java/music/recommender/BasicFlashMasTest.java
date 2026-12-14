@@ -1,18 +1,18 @@
-package ro.upb.licenta.basic;
+package music.recommender;
 
 import net.xqhs.flash.core.composite.CompositeAgent;
 import net.xqhs.flash.core.node.Node;
 import net.xqhs.flash.local.LocalPylon;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import ro.upb.licenta.basic.llm.LlmClient;
-import ro.upb.licenta.basic.model.LlmParseResponse;
-import ro.upb.licenta.basic.model.QueryResult;
-import ro.upb.licenta.basic.model.TrackFilter;
-import ro.upb.licenta.basic.shard.CatalogShard;
-import ro.upb.licenta.basic.shard.CoordinatorShard;
-import ro.upb.licenta.basic.shard.PolicyShard;
-import ro.upb.licenta.basic.util.Utils;
+import music.recommender.llm.LlmClient;
+import music.recommender.model.LlmParseResponse;
+import music.recommender.model.QueryResult;
+import music.recommender.model.TrackFilter;
+import music.recommender.shard.CatalogShard;
+import music.recommender.shard.CoordinatorShard;
+import music.recommender.shard.PolicyShard;
+import music.recommender.util.Utils;
 
 import java.nio.file.Path;
 import java.sql.Connection;
