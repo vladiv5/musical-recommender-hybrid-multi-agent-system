@@ -1,7 +1,5 @@
 # Hybrid Music Recommendation Prototype (FLASH-MAS + Local LLM)
 
-Initial `v0` prototype for a Bachelor's thesis exploring **hybrid multi-agent architectures** built with **FLASH-MAS (Java 21)**, a local **LLM HTTP sidecar (Python + Ollama)**, and a real **Spotify SQLite catalog** (`88,847` unique tracks ingested from Kaggle's `maharshipandya/spotify-tracks-dataset`).
-
 ## Purpose
 
 - Separate **subjective natural-language interpretation** (handled by an LLM) from **deterministic data retrieval and rule enforcement** (handled by classical Java agents) to avoid track hallucinations.
@@ -126,22 +124,5 @@ Each model class exposes a no-argument constructor (plus a full constructor wher
   - `ingest(csv_path, db_path)` — Reads `dataset.csv`, deduplicates by `track_id`, filters invalid rows, creates the `tracks` table and indexes, and commits to `spotify.db`.
   - `main()` — Parses `--csv` and `--db` CLI arguments and invokes `ingest`.
 - **`scripts/run.ps1`** — PowerShell runner that launches `server.py`, polls `/health`, runs `mvn -o compile exec:java`, and terminates the sidecar in a `finally` block.
-
-## Prerequisites & Run Commands
-
-**Prerequisites:** JDK 21, Maven, `FLASH-MAS` built locally (`mvn install` from `../third_party/FLASH-MAS`), Python `.venv` (`pip install -r requirements.txt`), `data/spotify.db` ingested from Kaggle `dataset.csv`, and Ollama running (`ollama pull qwen2.5:7b` for live mode).
-
-1. **Run JUnit 5 tests (offline):**
-   ```powershell
-   cd d:\licenta\mockup
-   $env:JAVA_HOME = 'C:\Users\Vladut\.jdks\jbr-21.0.11'
-   & "$env:USERPROFILE\.m2\wrapper\dists\apache-maven-3.9.11-bin\6mqf5t809d9geo83kj4ttckcbc\apache-maven-3.9.11\bin\mvn.cmd" -o test
-   ```
-2. **Run live demo with local Ollama (`qwen2.5:7b`):**
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\run.ps1 -Mode ollama -Model qwen2.5:7b -ShowPrompt -Prompt "Find 3 energetic fast rock tracks without Imagine Dragons"
-   ```
-3. **Run fast offline demo (`-Mode mock`):**
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\run.ps1 -Mode mock -ShowPrompt -Prompt "Find 3 energetic fast rock tracks without Imagine Dragons"
+thout Imagine Dragons"
    ```
