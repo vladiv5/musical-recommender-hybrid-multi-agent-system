@@ -40,11 +40,14 @@ mockup/
 └── src/
     ├── main/java/ro/upb/licenta/basic/
     │   ├── Main.java                        # CLI entry point booting FLASH-MAS and printing results
-    │   ├── Utils.java                       # FLASH-MAS entity assembly and Jackson JSON helpers
-    │   ├── LlmClient.java                   # Functional HTTP client calling Python /parse
-    │   ├── CoordinatorShard.java            # Agent 1 shard: LLM call + AgentWave orchestration
-    │   ├── CatalogShard.java                # Agent 2 shard: filter validation + SQLite query
-    │   ├── PolicyShard.java                 # Agent 3 shard: strict rule evaluation + audit log
+    │   ├── shard/                           # FLASH-MAS agent shards (behavior modules)
+    │   │   ├── CoordinatorShard.java        # Agent 1 shard: LLM call + AgentWave orchestration
+    │   │   ├── CatalogShard.java            # Agent 2 shard: filter validation + SQLite query
+    │   │   └── PolicyShard.java             # Agent 3 shard: strict rule evaluation + audit log
+    │   ├── llm/                             # LLM integration layer
+    │   │   └── LlmClient.java               # Functional HTTP client calling Python /parse
+    │   ├── util/                            # Infrastructure and serialization utilities
+    │   │   └── Utils.java                   # FLASH-MAS entity assembly and Jackson JSON helpers
     │   └── model/                           # Shared JSON data models (standard Java classes)
     │       ├── TrackFilter.java
     │       ├── LlmParseResponse.java
@@ -59,18 +62,13 @@ mockup/
 
 ## Classes and Methods
 
-### Core Java (`ro.upb.licenta.basic`)
+### Entry Point (`ro.upb.licenta.basic`)
 
 - **`Main`** — Boots the local FLASH-MAS deployment, submits one user query, and prints the final selected tracks.
   - `main(String[] args)` — Parses CLI arguments (`--prompt`, `--db`, `--llm-url`, `--show-prompt`), starts `Node` and all three agents, runs `CoordinatorShard.query`, prints the result, and stops `Node`.
-- **`Utils`** — Provides static helpers for FLASH-MAS agent setup, configuration maps, and JSON serialization.
-  - `createAndRegisterAgent(Node, LocalPylon, String, AgentShard)` — Assembles a `CompositeAgent` with `LocalPylon`/`Node` contexts, installs `SimpleLocalMessaging` plus the domain shard, and registers it on the node.
-  - `createParameterMap(String, String...)` — Builds a FLASH-MAS `MultiTreeMap` populated with the entity name and optional key-value pairs.
-  - `toJson(Object)` — Serializes any Java model object into a JSON string using Jackson.
-  - `fromJson(String, Class<T>)` — Deserializes a JSON string into the requested target Java class.
-- **`LlmClient`** — Functional interface decoupling Java agents from the Python LLM HTTP sidecar.
-  - `parseQuery(String)` — Translates a natural-language query into an `LlmParseResponse`.
-  - `http(String)` — Creates an `LlmClient` backed by `java.net.http.HttpClient` calling `POST /parse` with a 5s connect timeout and 180s request timeout.
+
+### Agent Shards (`ro.upb.licenta.basic.shard`)
+
 - **`CoordinatorShard`** — Hybrid FLASH-MAS shard (`Agent 1`) coordinating natural-language parsing and multi-agent execution.
   - `CoordinatorShard(LlmClient)` — Registers the shard under the `"coordinator"` designation and stores the `LlmClient`.
   - `query(String, boolean)` — Calls the LLM, dispatches a `CatalogRequest` `AgentWave` to `CatalogAgent`, and blocks on a `CompletableFuture` up to 15s for the final decision.
@@ -83,6 +81,20 @@ mockup/
 - **`PolicyShard`** — Classical deterministic arbiter shard (`Agent 3`, 0 LLM calls) enforcing strict rules.
   - `PolicyShard()` — Registers the shard under the `"policy"` designation.
   - `signalAgentEvent(AgentEvent)` — Evaluates proposed candidates against explicit, excluded-artist, and max-one-track-per-artist rules, logs each verdict, and sends the `QueryResult` back to `CoordinatorAgent`.
+
+### LLM Integration (`ro.upb.licenta.basic.llm`)
+
+- **`LlmClient`** — Functional interface decoupling Java agents from the Python LLM HTTP sidecar.
+  - `parseQuery(String)` — Translates a natural-language query into an `LlmParseResponse`.
+  - `http(String)` — Creates an `LlmClient` backed by `java.net.http.HttpClient` calling `POST /parse` with a 5s connect timeout and 180s request timeout.
+
+### Utilities (`ro.upb.licenta.basic.util`)
+
+- **`Utils`** — Provides static helpers for FLASH-MAS agent setup, configuration maps, and JSON serialization.
+  - `createAndRegisterAgent(Node, LocalPylon, String, AgentShard)` — Assembles a `CompositeAgent` with `LocalPylon`/`Node` contexts, installs `SimpleLocalMessaging` plus the domain shard, and registers it on the node.
+  - `createParameterMap(String, String...)` — Builds a FLASH-MAS `MultiTreeMap` populated with the entity name and optional key-value pairs.
+  - `toJson(Object)` — Serializes any Java model object into a JSON string using Jackson.
+  - `fromJson(String, Class<T>)` — Deserializes a JSON string into the requested target Java class.
 
 ### Data Models (`ro.upb.licenta.basic.model`)
 

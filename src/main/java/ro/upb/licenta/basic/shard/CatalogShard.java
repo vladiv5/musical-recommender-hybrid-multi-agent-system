@@ -1,4 +1,4 @@
-package ro.upb.licenta.basic;
+package ro.upb.licenta.basic.shard;
 
 import net.xqhs.flash.core.agent.AgentEvent;
 import net.xqhs.flash.core.agent.AgentWave;
@@ -8,6 +8,7 @@ import ro.upb.licenta.basic.model.CatalogRequest;
 import ro.upb.licenta.basic.model.PolicyRequest;
 import ro.upb.licenta.basic.model.Track;
 import ro.upb.licenta.basic.model.TrackFilter;
+import ro.upb.licenta.basic.util.Utils;
 
 import java.nio.file.Path;
 import java.sql.Connection;
@@ -79,7 +80,7 @@ public class CatalogShard extends AgentShardGeneral {
      *            - raw {@link TrackFilter} received from <code>CoordinatorAgent</code> (or <code>null</code>).
      * @return the validated and normalized {@link TrackFilter}.
      */
-    static TrackFilter validateFilter(TrackFilter filter) {
+    public static TrackFilter validateFilter(TrackFilter filter) {
         TrackFilter source = filter == null ? new TrackFilter() : filter;
         TrackFilter validated = new TrackFilter();
 

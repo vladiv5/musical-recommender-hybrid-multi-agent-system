@@ -1,4 +1,4 @@
-package ro.upb.licenta.basic;
+package ro.upb.licenta.basic.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import net.xqhs.flash.core.composite.CompositeAgent;

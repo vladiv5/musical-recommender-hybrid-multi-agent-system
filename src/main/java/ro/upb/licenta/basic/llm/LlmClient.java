@@ -1,6 +1,7 @@
-package ro.upb.licenta.basic;
+package ro.upb.licenta.basic.llm;
 
 import ro.upb.licenta.basic.model.LlmParseResponse;
+import ro.upb.licenta.basic.util.Utils;
 
 import java.net.URI;
 import java.net.http.HttpClient;

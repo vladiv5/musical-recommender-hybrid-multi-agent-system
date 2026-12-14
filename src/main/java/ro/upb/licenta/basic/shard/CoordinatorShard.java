@@ -1,12 +1,14 @@
-package ro.upb.licenta.basic;
+package ro.upb.licenta.basic.shard;
 
 import net.xqhs.flash.core.agent.AgentEvent;
 import net.xqhs.flash.core.agent.AgentWave;
 import net.xqhs.flash.core.shard.AgentShardDesignation;
 import net.xqhs.flash.core.shard.AgentShardGeneral;
+import ro.upb.licenta.basic.llm.LlmClient;
 import ro.upb.licenta.basic.model.CatalogRequest;
 import ro.upb.licenta.basic.model.LlmParseResponse;
 import ro.upb.licenta.basic.model.QueryResult;
+import ro.upb.licenta.basic.util.Utils;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
